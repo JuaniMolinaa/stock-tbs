@@ -171,6 +171,8 @@ export const ListIphonesComponent = () => {
 
                 <Link to='/view-for-whatsapp' className='btn btn-success'>Lista Whatsapp</Link>
 
+                <Link to='/register-logs' className='btn btn-dark'>Registros</Link>
+
                 {/* Contenedor principal de filtros y búsqueda */}
                 <div className="d-flex ms-auto">
                     <div className="input-group me-2" style={{ width: '320px' }}>
