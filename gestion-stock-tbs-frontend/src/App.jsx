@@ -7,7 +7,8 @@ import { BrowserRouter } from 'react-router-dom'
 import { Route } from 'react-router-dom'
 import { Routes } from 'react-router-dom'
 import AddIphoneComponent from './components/AddIphoneComponent'
-import { ListWhatsapp } from './components/ListWhatsapp';
+import ListWhatsapp from "./components/ListWhatsapp";
+import ListRegister from "./components/ListRegister";
 
 function App() {
   return (
@@ -21,6 +22,8 @@ function App() {
             <Route path='/add-iphone' element={<AddIphoneComponent />}></Route>
             <Route path='/edit-iphone/:id' element={<AddIphoneComponent />}></Route>
             <Route path='/view-for-whatsapp' element={<ListWhatsapp />}></Route>
+            <Route path='/register-logs' element={<ListRegister />}></Route>
+            
 
           </Routes>
         </div>

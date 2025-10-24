@@ -40,24 +40,39 @@ export const AddIphoneComponent = () => {
         }
     }
 
-    useEffect(() => {
-        if (id) {
-            IphoneService.getIphoneById(id).then((response) => {
-                setModelo(response.data.modelo);
-                setColor(response.data.color);
-                setCapacidad(response.data.capacidad);
-                setCondicion(response.data.condicion);
-                setBateria(response.data.bateria);
-                setPrecio(response.data.precio);
-                setImei(response.data.imei);
-                setDetalles(response.data.detalles);
-                setEstado(response.data.estado);
-            }).catch(error => {
-                console.log(error);
-            });
-        }
-    }, [id])
+   // helper: convierte "11", "11 PRO", "11 PRO MAX" → "IPHONE 11", etc.
+// y mantiene "IPHONE 11" sin cambios.
+const normalizeModelo = (raw) => {
+  if (!raw) return "";
+  let v = String(raw).toUpperCase().trim();
 
+  // Si ya empieza con IPHONE, lo dejamos
+  if (v.startsWith("IPHONE")) return v;
+
+  // Casos típicos: "11", "11 PRO", "11 PRO MAX", "12 MINI", etc.
+  // Agregamos el prefijo "IPHONE ".
+  return `IPHONE ${v}`;
+};
+
+useEffect(() => {
+  if (!id) return;
+
+  IphoneService.getIphoneById(id)
+    .then((response) => {
+      const r = response.data || {};
+      setModelo(normalizeModelo(r.modelo));
+      setColor((r.color || "").toUpperCase());
+      // Capacidad: unificar "128GB" vs "128 GB"
+      setCapacidad(String(r.capacidad || "").toUpperCase().replace(/\s+/g, ""));
+      setCondicion((r.condicion || "").toUpperCase());
+      setBateria(r.bateria ?? "");
+      setPrecio(r.precio ?? "");
+      setImei(r.imei ?? "");
+      setDetalles(r.detalles ?? "");
+      setEstado((r.estado || "").toUpperCase());
+    })
+    .catch((error) => console.log(error));
+}, [id]);
 
     const title = () => {
         if (id) {
